@@ -69,6 +69,7 @@ class SpikeAlertDetector:
         )
 
         self._webhook_urls: list[str] = []
+        self._max_webhooks: int = 20
         initial_url = (
             webhook_url
             if webhook_url is not None
@@ -85,9 +86,11 @@ class SpikeAlertDetector:
         return list(self._webhook_urls)
 
     def register_webhook(self, url: str) -> list[str]:
-        """Add a webhook target URL idempotently."""
+        """Add a webhook target URL idempotently (bounded to prevent unbounded growth)."""
         cleaned = url.strip()
         if cleaned and cleaned not in self._webhook_urls:
+            if len(self._webhook_urls) >= self._max_webhooks:
+                self._webhook_urls.pop(0)
             self._webhook_urls.append(cleaned)
             logger.info(
                 "Registered spike alert webhook target",

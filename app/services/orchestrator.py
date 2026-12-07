@@ -527,9 +527,12 @@ class PipelineOrchestrator:
         async def _count_lines(path: Path) -> int:
             if not path.exists():
                 return 0
+            count = 0
             async with aiofiles.open(path, mode="r", encoding="utf-8") as fp:
-                lines = await fp.readlines()
-            return sum(1 for line in lines if line.strip())
+                async for line in fp:
+                    if line.strip():
+                        count += 1
+            return count
 
         async with self._dlq_lock:
             pending = await _count_lines(self.dlq_file_path)

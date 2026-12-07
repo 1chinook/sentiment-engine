@@ -7,7 +7,6 @@ from app.db.session import (
     build_async_engine,
     check_db_health,
     dispose_db,
-    get_db_session,
     init_db,
 )
 
@@ -20,6 +19,5 @@ __all__ = [
     "build_async_engine",
     "check_db_health",
     "dispose_db",
-    "get_db_session",
     "init_db",
 ]

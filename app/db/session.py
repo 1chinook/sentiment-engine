@@ -1,7 +1,6 @@
 """Async SQLAlchemy engine, session factory, and health probes."""
 
 import time
-from collections.abc import AsyncGenerator
 from typing import Any
 
 from sqlalchemy import text
@@ -78,9 +77,3 @@ async def check_db_health(
     except Exception as exc:
         latency_ms = round((time.perf_counter() - started) * 1000.0, 2)
         return False, latency_ms, str(exc)
-
-
-async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
-    """FastAPI dependency yielding an async database session."""
-    async with AsyncSessionLocal() as session:
-        yield session
