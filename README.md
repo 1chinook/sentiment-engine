@@ -7,7 +7,7 @@ Canlı yayın klip otomasyonu (`stream_chat`), film analiz araçları (`movie_re
 | **Kategori** | Backend API + Web Kontrol Paneli |
 | **Teknoloji** | Python 3.11 + FastAPI + Uvicorn + SQLAlchemy |
 | **Port / URL** | `8001` · `http://localhost:8001/dashboard` |
-| **Başlatıcı** | `BASLAT.bat` (`start.ps1`) veya `docker compose up --build -d` |
+| **Başlatıcı** | `start.ps1` / `..\UYGULAMALAR\03-Yapay-Zeka-ve-Medya\Sentiment Engine.exe` veya `docker compose up --build -d` |
 | **Doğrulama** | `.\.venv\Scripts\python.exe -m pytest` |
 
 ## Özellikler
@@ -25,7 +25,7 @@ sentiment-engine/
 ├── alembic/                # Veritabanı migration dosyaları
 ├── scripts/                # Yük simülasyonu ve yardımcı betikler
 ├── tests/                  # Pytest birim ve entegrasyon testleri
-├── BASLAT.bat & start.ps1  # Tek tık yerel başlatıcı (port 8001)
+├── start.ps1               # Tek tık yerel başlatıcı (port 8001)
 ├── Dockerfile              # Konteyner imajı
 ├── docker-compose.yml      # PostgreSQL 16 + API orkestrasyonu
 ├── requirements.txt        # Python bağımlılıkları
@@ -36,7 +36,7 @@ sentiment-engine/
 ## Kurulum ve Çalıştırma
 
 ### Yerel Başlatma (Windows — Önerilen)
-Proje klasöründeki **`BASLAT.bat`** dosyasına çift tıklayın (`.venv` ortamını otomatik algılar, `8001` portunu temizleyip yeniden başlatır ve kontrol panelini açar).
+`..\UYGULAMALAR\03-Yapay-Zeka-ve-Medya\Sentiment Engine.exe` veya `.\start.ps1` çalıştırın (`.venv` ortamını otomatik algılar, `8001` portunu temizleyip yeniden başlatır ve kontrol panelini açar).
 
 ### Docker Compose
 Tek komutla **PostgreSQL 16** ve **`sentiment-engine`** servisini ayağa kaldırın:
@@ -185,3 +185,11 @@ docker compose exec sentiment-engine pytest
 # Yüksek Hacimli Eşzamanlı Stres ve DB Tutarlılık Testi
 docker compose exec sentiment-engine python scripts/simulate_load.py --base-url http://localhost:8001
 ```
+
+Ana modeli ve iki dilli yedek yöntemi aynı Türkçe örneklerle karşılaştırmak için `text,label` sütunlu bir UTF-8 CSV kullan. Etiketler `positive`, `neutral` veya `negative` olmalı.
+
+```sh
+python -m scripts.compare_backends etiketli-ornekler.csv
+```
+
+Komut her yöntem için doğruluk, karışıklık matrisi ve işleme süresini raporlar. Ana model yüklenemediğinde karşılaştırma hata koduyla sona erer.
